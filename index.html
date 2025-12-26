@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Text & Font Properties Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  margin:0;
+  background:#ffffff;
+  min-height:100vh;
+}
+
+header{
+  padding:14px 20px;
+  background:#f1f5f9;
+  border-bottom:3px solid #6366f1;
+  font-size:22px;
+  font-weight:bold;
+  color:#1e3a8a;
+}
+
+.app{
+  display:flex;
+  height:calc(100vh - 70px);
+}
+
+.controls{
+  width:360px;
+  padding:16px;
+  background:#f8fafc;
+  border-right:2px solid #c7d2fe;
+  overflow:auto;
+}
+
+.controls h2{
+  margin:8px 0 14px;
+  color:#1e40af;
+}
+
+.sub{
+  font-weight:bold;
+  margin:12px 0 6px;
+  color:#312e81;
+}
+
+.group{
+  margin-bottom:14px;
+}
+
+select,button{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #94a3b8;
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+button{
+  background:#4f46e5;
+  color:white;
+  cursor:pointer;
+}
+
+.demo{
+  flex:1;
+  padding:20px;
+}
+
+.stage{
+  width:100%;
+  min-height:160px;
+  border:3px dashed #6366f1;
+  border-radius:12px;
+  padding:20px;
+  background:#ffffff;
+}
+
+.text{
+  font-size:20px;
+  color:black;
+}
+
+.code{
+  background:#0f172a;
+  color:#e5e7eb;
+  padding:10px;
+  border-radius:8px;
+  font-family:Consolas,monospace;
+  margin:12px 0;
+}
+
+.desc{
+  background:#f1f5f9;
+  border-left:5px solid #6366f1;
+  padding:10px;
+  border-radius:8px;
+  color:#1e293b;
+  white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<header>CSS Text & Font Properties Interactive Demo</header>
+
+<div class="app">
+
+<div class="controls">
+
+<h2>Text & Font Properties</h2>
+
+<div class="sub">font-family</div>
+<div class="group">
+<select onchange="setFontFamily(this.value)">
+<option disabled selected>Choose</option>
+<option value="Arial">Arial</option>
+<option value="Georgia">Georgia</option>
+<option value="Times New Roman">Times New Roman</option>
+<option value="Courier New">Courier New</option>
+</select>
+</div>
+
+<div class="sub">font-size</div>
+<div class="group">
+<select onchange="setFontSize(this.value)">
+<option disabled selected>Choose</option>
+<option value="16px">16px</option>
+<option value="20px">20px</option>
+<option value="28px">28px</option>
+</select>
+</div>
+
+<div class="sub">font-weight</div>
+<div class="group">
+<select onchange="setFontWeight(this.value)">
+<option disabled selected>Choose</option>
+<option value="normal">normal</option>
+<option value="bold">bold</option>
+<option value="lighter">lighter</option>
+</select>
+</div>
+
+<div class="sub">font-style</div>
+<div class="group">
+<select onchange="setFontStyle(this.value)">
+<option disabled selected>Choose</option>
+<option value="normal">normal</option>
+<option value="italic">italic</option>
+<option value="oblique">oblique</option>
+</select>
+</div>
+
+<div class="sub">text-align</div>
+<div class="group">
+<select onchange="setTextAlign(this.value)">
+<option disabled selected>Choose</option>
+<option value="left">left</option>
+<option value="center">center</option>
+<option value="right">right</option>
+<option value="justify">justify</option>
+</select>
+</div>
+
+<div class="sub">text-decoration</div>
+<div class="group">
+<select onchange="setTextDecoration(this.value)">
+<option disabled selected>Choose</option>
+<option value="none">none</option>
+<option value="underline">underline</option>
+<option value="line-through">line-through</option>
+<option value="overline">overline</option>
+</select>
+</div>
+
+<div class="sub">text-transform</div>
+<div class="group">
+<select onchange="setTextTransform(this.value)">
+<option disabled selected>Choose</option>
+<option value="none">none</option>
+<option value="uppercase">uppercase</option>
+<option value="lowercase">lowercase</option>
+<option value="capitalize">capitalize</option>
+</select>
+</div>
+
+<div class="sub">letter-spacing</div>
+<div class="group">
+<select onchange="setLetterSpacing(this.value)">
+<option disabled selected>Choose</option>
+<option value="0px">0px</option>
+<option value="2px">2px</option>
+<option value="5px">5px</option>
+</select>
+</div>
+
+<div class="sub">line-height</div>
+<div class="group">
+<select onchange="setLineHeight(this.value)">
+<option disabled selected>Choose</option>
+<option value="1.2">1.2</option>
+<option value="1.6">1.6</option>
+<option value="2">2</option>
+</select>
+</div>
+
+<button onclick="resetAll()">Reset</button>
+
+</div>
+
+<div class="demo">
+<h2>Live Preview</h2>
+
+<div class="stage">
+<div id="text" class="text">
+CSS Text and Font styling makes content readable, attractive, and well aligned.
+</div>
+</div>
+
+<h2>Minimal CSS Used</h2>
+<div id="code" class="code">Select an option</div>
+<div id="desc" class="desc">Description will appear here</div>
+</div>
+
+</div>
+
+<script>
+const text = document.getElementById("text");
+const code = document.getElementById("code");
+const desc = document.getElementById("desc");
+
+const appliedStyles = {};
+
+function updateCode(){
+  const lines = Object.entries(appliedStyles)
+    .map(([k,v]) => `${k}: ${v};`);
+  code.innerText = lines.length ? lines.join("\n") : "Select an option";
+}
+
+function setFontFamily(v){
+  text.style.fontFamily = v;
+  appliedStyles["font-family"] = v;
+  updateCode();
+  desc.innerText = "Defines the typeface used to display text.";
+}
+
+function setFontSize(v){
+  text.style.fontSize = v;
+  appliedStyles["font-size"] = v;
+  updateCode();
+  desc.innerText = "Controls the size of the text characters.";
+}
+
+function setFontWeight(v){
+  text.style.fontWeight = v;
+  appliedStyles["font-weight"] = v;
+  updateCode();
+  desc.innerText = "Specifies how thick or thin characters appear.";
+}
+
+function setFontStyle(v){
+  text.style.fontStyle = v;
+  appliedStyles["font-style"] = v;
+  updateCode();
+  desc.innerText = "Controls the slant of the text.";
+}
+
+function setTextAlign(v){
+  text.style.textAlign = v;
+  appliedStyles["text-align"] = v;
+  updateCode();
+  desc.innerText = "Aligns text horizontally within its container.";
+}
+
+function setTextDecoration(v){
+  text.style.textDecoration = v;
+  appliedStyles["text-decoration"] = v;
+  updateCode();
+  desc.innerText = "Adds decorative lines to text.";
+}
+
+function setTextTransform(v){
+  text.style.textTransform = v;
+  appliedStyles["text-transform"] = v;
+  updateCode();
+  desc.innerText = "Changes the capitalization of text.";
+}
+
+function setLetterSpacing(v){
+  text.style.letterSpacing = v;
+  appliedStyles["letter-spacing"] = v;
+  updateCode();
+  desc.innerText = "Controls space between characters.";
+}
+
+function setLineHeight(v){
+  text.style.lineHeight = v;
+  appliedStyles["line-height"] = v;
+  updateCode();
+  desc.innerText = "Controls vertical spacing between lines.";
+}
+
+function resetAll(){
+  text.removeAttribute("style");
+  Object.keys(appliedStyles).forEach(k => delete appliedStyles[k]);
+  code.innerText = "Select an option";
+  desc.innerText = "Description will appear here";
+  document.querySelectorAll("select").forEach(s => s.selectedIndex = 0);
+}
+</script>
+
+
+</body>
+</html>
